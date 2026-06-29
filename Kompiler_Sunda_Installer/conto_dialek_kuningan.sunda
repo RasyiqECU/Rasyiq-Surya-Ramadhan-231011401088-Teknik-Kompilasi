@@ -1,0 +1,63 @@
+// ================================================
+// Conto Program: Dialek Wewengkon Kuningan-Cilimus
+// Kompiler Mini Bahasa Sunda v1.0
+// ================================================
+// Ieu conto mintonkeun yén basa ieu MURNI Sunda —
+// teu aya kecap basa global sapertos 'print' atawa 'bool'.
+// Sakabéh kecap konci nyokot kosakata Sunda, kaasup sinonim
+// has dialek Wewengkon Kuningan (Cilimus jeung sabudeureunna).
+
+nyieun cek_prima(angka n) {
+    pami (n < 2) {
+        balikan salah
+    }
+    angka i = 2
+    salilana (i * i <= n) {
+        pami (n % i == 0) {
+            balikan salah
+        }
+        i = i + 1
+    }
+    balikan bener
+}
+
+// Variabel jeung tipe data, sadayana murni Sunda:
+// angka (integer), tulisan (string), desimal (float),
+// benerteu (boolean — lain 'bool'), daptar (array/list)
+angka batas = 30
+benerteu aya_kapendak = salah
+daptar daptar_prima = [1, 2, 3, 5, 7, 11, 13, 17, 19, 23, 29]
+
+caritakeun("=== Milarian Angka Prima nepi ka 30 (Dialek Cilimus) ===")
+
+angka angka_ayeuna = 2
+salilana (angka_ayeuna <= batas) {
+    pami (cek_prima(angka_ayeuna)) {
+        caritakeun f"{angka_ayeuna} -> prima (kapendak agéh)"
+        aya_kapendak = bener
+    }
+    angka_ayeuna += 1
+}
+
+pami (aya_kapendak == bener) {
+    caritakeun "Nemen,réngsé milarian angka prima."
+} silihna {
+    caritakeun "Teu aya angka prima kapendak."
+}
+
+// Conto fungsi rekursif: ngitung faktorial
+nyieun faktorial(angka n) {
+    pami (n <= 1) {
+        balikan 1
+    }
+    balikan n * faktorial(n - 1)
+}
+
+caritakeun "=== Faktorial 1 nepi 7 ==="
+angka j = 1
+salilana (j <= 7) {
+    caritakeun f"{j}! = {faktorial(j)}"
+    j += 1
+}
+
+caritakeun "=== Program réngsé, hatur nuhun ==="

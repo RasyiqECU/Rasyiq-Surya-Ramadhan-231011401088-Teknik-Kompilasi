@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sunda-compiler"
+version = "1.0.0"
+description = "Kompiler Mini Bahasa Sunda — basa pamrograman murni Sunda (jeung dialek Wewengkon Kuningan-Cilimus) anu ngahasilkeun kode Python"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Tugas UAS Teknik Kompilasi"}
+]
+keywords = ["compiler", "sunda", "kuningan", "cilimus", "bahasa-daerah", "education"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Compilers",
+    "Intended Audience :: Education",
+]
+
+[project.scripts]
+sunda = "sunda_compiler.compiler:main"
+
+[tool.setuptools]
+packages = ["sunda_compiler"]

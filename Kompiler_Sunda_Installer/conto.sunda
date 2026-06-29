@@ -1,0 +1,100 @@
+// ================================================
+// Conto Program Bahasa Sunda
+// Kompiler Mini Bahasa Sunda v1.0
+// ================================================
+
+/* 
+   Ieu program mintonkeun fitur lengkap
+   tina Kompiler Mini Bahasa Sunda
+*/
+
+// === FUNGSI DASAR ===
+
+// Ngitung faktorial sacara rekursif
+nyieun faktorial(n) {
+    pami (n <= 1) {
+        balikan 1;
+    }
+    balikan n * faktorial(n - 1);
+}
+
+// Ngitung bilangan Fibonacci
+nyieun fibonacci(n) {
+    pami (n <= 1) {
+        balikan n;
+    }
+    balikan fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+// Cék bilangan prima
+nyieun cek_prima(n) {
+    pami (n < 2) {
+        balikan salah;
+    }
+    angka i = 2;
+    salila (i * i <= n) {
+        pami (n % i == 0) {
+            balikan salah;
+        }
+        i = i + 1;
+    }
+    balikan bener;
+}
+
+// === PROGRAM UTAMA ===
+
+cetak("==============================");
+cetak("  PROGRAM BAHASA SUNDA");
+cetak("==============================");
+
+// Deklarasi variabel
+tulisan ngaran = "Kompiler Sunda";
+angka versi = 1;
+desimal akurasi = 99.9;
+
+cetak("Ngaran:", ngaran);
+cetak("Versi:", versi);
+cetak("Akurasi:", akurasi, "%");
+
+// Test faktorial
+cetak("\n--- Faktorial ---");
+angka i = 1;
+salila (i <= 8) {
+    cetak(i, "! =", faktorial(i));
+    i = i + 1;
+}
+
+// Test Fibonacci
+cetak("\n--- Fibonacci ---");
+angka j = 0;
+salila (j < 12) {
+    cetak("F(", j, ") =", fibonacci(j));
+    j = j + 1;
+}
+
+// Test prima
+cetak("\n--- Bilangan Prima nepi 50 ---");
+angka k = 2;
+salila (k <= 50) {
+    pami (cek_prima(k)) {
+        cetak(k, "nyaéta bilangan prima");
+    }
+    k = k + 1;
+}
+
+// Kondisi nesting
+cetak("\n--- Klasifikasi Angka ---");
+angka nilai = 75;
+pami (nilai >= 90) {
+    cetak("Nilai:", nilai, "-> Hadé Pisan (A)");
+} tapi_pami (nilai >= 80) {
+    cetak("Nilai:", nilai, "-> Hadé (B)");
+} tapi_pami (nilai >= 70) {
+    cetak("Nilai:", nilai, "-> Cukup (C)");
+} tapi_pami (nilai >= 60) {
+    cetak("Nilai:", nilai, "-> Kirang (D)");
+} silihna {
+    cetak("Nilai:", nilai, "-> Teu Lulus (E)");
+}
+
+cetak("\n✓ Program Réngsé!");
